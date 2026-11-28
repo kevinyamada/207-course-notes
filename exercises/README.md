@@ -42,6 +42,9 @@ yourself; a few are design exercises with no automated test — the ones with
 starter files are listed here too. Chapters also contain smaller written
 exercises inline.
 
+The [written design answers](design-answers.md) cover the account hierarchy,
+library and room-booking scenarios, SOLID questions, and pattern discussion.
+
 | Exercise | Chapter | Topic | Checked by |
 |----------|---------|-------|------------|
 | [ex01-odd-sum](ex01-odd-sum/src/main/java/OddSum.java) | 1. Introduction to Java | arrays, for-loops | tests |

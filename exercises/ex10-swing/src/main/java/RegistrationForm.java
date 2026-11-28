@@ -1,4 +1,5 @@
-import java.awt.FlowLayout;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -26,20 +27,32 @@ import javax.swing.SwingUtilities;
 public class RegistrationForm {
 
   /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
+   * Builds a panel with two name fields and a row of buttons below them.
    *
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+    JPanel form = new JPanel();
+    form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
+    form.setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
+    form.add(nameRow("First name:"));
+    form.add(nameRow("Last name:"));
+
+    JPanel buttons = new JPanel();
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+    form.add(buttons);
+    return form;
+  }
+
+  private static JPanel nameRow(String labelText) {
+    JPanel row = new JPanel();
+    JLabel label = new JLabel(labelText);
+    JTextField field = new JTextField(12);
+    label.setLabelFor(field);
+    row.add(label);
+    row.add(field);
+    return row;
   }
 
   /** Shows the form in a window so you can compare it with the target picture. */
